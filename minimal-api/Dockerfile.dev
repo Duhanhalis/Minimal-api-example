@@ -1,0 +1,24 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0
+WORKDIR /app
+
+# Copy solution file
+COPY Minimal_Api.sln .
+
+# Copy minimal-api project files
+COPY minimal-api/*.csproj ./minimal-api/
+COPY minimal-api-dto/*.csproj ./minimal-api-dto/
+
+# Restore dependencies
+RUN dotnet restore
+
+# Copy the rest of the application
+COPY minimal-api ./minimal-api
+COPY minimal-api-dto ./minimal-api-dto
+
+WORKDIR /app/minimal-api
+
+# Expose port
+EXPOSE 5248
+
+# Run with watch for hot reload
+ENTRYPOINT ["dotnet", "watch", "run", "--urls", "http://0.0.0.0:5248"]

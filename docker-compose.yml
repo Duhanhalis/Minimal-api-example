@@ -1,0 +1,20 @@
+version: '3.8'
+services:
+  minimal-api:
+    build:
+      context: .
+      dockerfile: minimal-api/Dockerfile.dev
+    ports:
+      - 5248:5248
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - PORT=5248
+      - DOTNET_USE_POLLING_FILE_WATCHER=1
+    volumes:
+      - ./minimal-api:/app/minimal-api
+      - ./minimal-api-dto:/app/minimal-api-dto
+      - /app/minimal-api/bin
+      - /app/minimal-api/obj
+      - /app/minimal-api-dto/bin
+      - /app/minimal-api-dto/obj
+      
